@@ -10,7 +10,8 @@ const mono = IBM_Plex_Mono({ variable: "--font-mono", subsets: ["latin", "latin-
 
 const title = "RN Collins · Bring Me the Question";
 const description = "Bring me the idea, the project or the problem. I’ll tell you how I’d make it. Research, strategy and building, and the first conversation is free.";
-const ogImage = "https://rn-bring-the-question.vercel.app/rn-bring-the-question-thumbnail.png";
+const ogImage = "https://rn-bring-the-question.vercel.app/og/bring-the-question-2026-12-10.png";
+const ogAlt = "Bring me the question. RN Collins: research, strategy, building. Bring a defined problem, an unfinished idea, a decision or a stuck point. The first conversation is free.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://rn-bring-the-question.vercel.app"),
@@ -30,9 +31,9 @@ export const metadata: Metadata = {
     title,
     description,
     siteName: "RN Collins",
-    images: [{ url: ogImage, width: 1672, height: 941, alt: "RN Collins in a commanding editorial portrait using the site’s black, red, blue and warm-paper palette" }],
+    images: [{ url: ogImage, width: 1200, height: 630, alt: ogAlt }],
   },
-  twitter: { card: "summary_large_image", title, description, images: [ogImage] },
+  twitter: { card: "summary_large_image", title, description, images: [{ url: ogImage, width: 1200, height: 630, alt: ogAlt }] },
   robots: { index: true, follow: true },
 };
 
