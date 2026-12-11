@@ -1,6 +1,6 @@
-# RN Collins — Bring Me the Question
+# RN Collins · Bring Me the Question
 
-I help people see what their business could become—and build the path to get there.
+Bring me the idea, the project or the problem. I'll tell you how I'd make it.
 
 **Live:** https://rn-bring-the-question.vercel.app
 
@@ -18,8 +18,8 @@ npm run build
 
 ## Deployment
 
-Deployed on Vercel from `main`. Every push to `main` triggers a production build.
+Deployed on Vercel from `main`. Every push to `main` triggers a production build; a push to any other branch makes a preview only.
 
 ## License
 
-Apache-2.0 — see [LICENSE](LICENSE).
+Apache-2.0. See [LICENSE](LICENSE).

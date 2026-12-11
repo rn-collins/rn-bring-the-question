@@ -1,88 +1,207 @@
-import { ContactForm, ReferralBlock } from "../contact-form";
-import { Experience } from "./experience";
+import { CopyIntro, INSTAGRAM, LINKEDIN } from "../copy-intro";
 
+// Rework, Dec 10, 2026 (RN's pick: "Copy + links + match the brand"). Lime look of RN Selected Work; voice of its /contact
+// page; contact route Instagram DMs first, then LinkedIn. No email address, no GitHub link.
 export const metadata = { robots: { index: false, follow: false }, alternates: { canonical: "/" } };
 
-const outputs = ["Research and opportunity briefs", "Strategy and decision roadmaps", "Concepts, narratives, and presentations", "Systems, workflows, and operating plans", "Prototypes, tools, and digital experiences", "Hands-on implementation and iteration"];
+const WORK = "https://rn-selected-work.vercel.app";
+const CONTACT = `${WORK}/contact`;
+const LINKS = `${WORK}/links`;
+
+const audience = ["Something to build", "A business outgrowing its frame", "An idea without a name yet", "A decision with too many dimensions"];
 const fields = ["qualitative research", "neuroscience", "law", "technology", "strategy", "systems", "writing", "design", "implementation"];
+const route: [string, string][] = [["See the whole.", "Envision and research."], ["Find the possibility.", "Research and strategize."], ["Make the route.", "Strategize and design."], ["Build what’s next.", "Build and implement."]];
+const outputs = ["Research and opportunity briefs", "Strategy and decision roadmaps", "Concepts, narratives and presentations", "Systems, workflows and operating plans", "Prototypes, tools and digital experiences", "Hands-on implementation and iteration"];
+const proof: [string, string, string][] = [
+  ["01 · Research into decision", "Evidence made legible.", "Research synthesis, opportunity analysis, regulatory thinking and decision briefs that make complexity usable."],
+  ["02 · Institutions into motion", "Architecture for the next move.", "Institutional concepts, policy proposals, operating systems and implementation routes built around the real constraint."],
+  ["03 · Ideas into working things", "Strategy that leaves the page.", "Knowledge platforms, prototypes, digital experiences, strategic narratives and tools that I design and build myself."],
+];
+const firstRead: [string, string][] = [
+  ["We talk.", "A focused, nonconfidential first conversation about where you are, what you want and what might be getting lost."],
+  ["I write it up.", "You get a short written First Read by email: what I heard, what I see, why it matters, possible directions and the strongest next move. I confirm when it will arrive before we finish talking."],
+  ["You decide.", "Keep the First Read either way. If we both want to keep going, I propose a paid engagement with scope, deliverables, timing and fee."],
+];
+const tape = ["Bring me the question", "The first conversation is free", "DMs are open on Instagram", "LinkedIn for introductions", "Research · Strategy · Building"];
 
-export default function Synthesis() {
-  return <main className="site" id="top">
-    <Experience />
-    <nav className="nav" aria-label="Primary navigation">
-      <a className="mark" href="#top" aria-label="RN Collins, home">RN/C</a>
-      <p>Private practice · 21.3099° N · 157.8581° W</p>
-      <div><a href="#work">Work</a><a href="#about">About</a><a className="navCta" href="#contact">Inquire</a></div>
-    </nav>
+export default function BringTheQuestion() {
+  const line = tape.join(" · ") + " · ";
+  return (
+    <div className="rb-page" id="top">
+      <header className="glbar">
+        <nav aria-label="Primary navigation">
+          <a className="glbar-logo" href="#top">RN Collins</a>
+          <div className="glbar-tix">
+            <a href="#work">Work</a>
+            <a href="#about">About</a>
+            <a href={WORK} rel="noopener">Selected Work</a>
+            <a className="h" href="#contact">Message me</a>
+          </div>
+        </nav>
+        <p className="glbar-plaque">Private practice · Honolulu, Hawaiʻi</p>
+      </header>
 
-    <header className="hero" aria-labelledby="hero-title">
-      <div className="heroMeta"><p>NO. 01 — THE PROPOSITION</p><p>BIG QUESTIONS WELCOME</p></div>
-      <h1 id="hero-title" aria-label="What if the real opportunity is bigger?">
-        <span>WHAT IF</span><span>THE REAL</span><span className="accent">OPPORTUNITY</span><span>IS BIGGER?</span>
-      </h1>
-      <div className="heroBottom"><p>FOR PEOPLE STANDING AT THE EDGE OF WHAT IS NEXT</p><a href="#begin">BEGIN <span aria-hidden="true">↘</span></a></div>
-    </header>
+      <main>
+        <section className="rb-hero" aria-labelledby="hero-title">
+          <div className="rb-w">
+            <div className="rb-frame">
+              <span className="rb-rec" aria-hidden="true"><i />REC</span>
+              <span className="rb-tc" aria-hidden="true">00:00:00:01</span>
+              <div style={{ position: "relative" }}>
+                <p className="rb-who">Bring me the question · RN Collins</p>
+                <h1 id="hero-title">What if the real opportunity <span className="rb-hl">is bigger?</span></h1>
+                <p className="rb-lede">Bring me the idea, the project or the problem. I’ll tell you how I’d make it.</p>
+                <p className="rb-sub">You do not need to know what to hire me for before we talk.</p>
+                <div className="rb-actions">
+                  <a className="rb-btn" href={INSTAGRAM} rel="noopener">Message me on Instagram →</a>
+                  <a className="rb-link lime" href={LINKEDIN} rel="noopener">Or message me on LinkedIn →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
-    <section className="promise" id="begin" data-reveal>
-      <p className="eyebrow">RESEARCH · STRATEGY · BUILDING</p>
-      <div><h2>I help people see what their business could become—and build the path to get there.</h2><p className="audience">FOR PEOPLE WITH SOMETHING TO BUILD · A BUSINESS OUTGROWING ITS FRAME · AN IDEA WITHOUT A NAME YET · A DECISION WITH TOO MANY DIMENSIONS</p><a className="textLink" href="#contact">START WITH A CONVERSATION <span>↘</span></a></div>
-    </section>
-
-    <section className="premise" data-reveal>
-      <p>Your business. Your work. The idea that is not fully an idea yet. We will talk until the real question appears—and then decide what it wants to become.</p>
-      <aside><b>YOU HAVE A BUSINESS / IDEA / HUNCH / MESS / MAYBE</b><p>You do not need to know what to hire me for before we talk.</p><a href="#contact">LET’S GO ↘</a></aside>
-    </section>
-
-    <section className="threshold" id="work" aria-labelledby="threshold-title" data-reveal>
-      <div className="sectionMeta"><p>NO. 02 — THE THRESHOLD</p><p>AN INDEPENDENT PRACTICE</p></div>
-      <h2 id="threshold-title">You need a better vantage point.</h2>
-      <div className="thresholdGrid">
-        <div className="thresholdCopy"><p>Come with the business that feels smaller than its potential. The idea you cannot articulate. The friction everyone keeps working around. The decision with too many dimensions.</p><p>I connect disciplines, evidence, people, and possibilities that usually stay separate.</p></div>
-        <div className="transformer" data-transformer>
-          <div className="transformTabs" role="tablist" aria-label="Possible starting point and outcome"><button type="button" role="tab" aria-selected="true" data-state="arrive">YOU MIGHT ARRIVE WITH</button><button type="button" role="tab" aria-selected="false" data-state="leave">YOU MIGHT LEAVE WITH</button></div>
-          <div className="transformText"><p data-arrive>“Something is here. I just don’t know what yet.”</p><p data-leave hidden>A direction. A decision. A strategy. A system. A story. A build.</p></div>
+        <div className="rb-tape">
+          <span className="srOnly">{tape.join(", ")}</span>
+          <div aria-hidden="true">{line.repeat(4)}{line.repeat(4)}</div>
         </div>
-      </div>
-      <div className="outcomeClose"><p className="outcomeLine">Sometimes the result is a new direction. Sometimes it is the exact next step. Often, it is both.</p><a className="sectionCta" href="#contact">BRING ME WHAT YOU HAVE <span>↘</span></a></div>
-    </section>
 
-    <section className="range" data-reveal>
-      <div className="rangeLead"><p className="eyebrow">THE WORK BETWEEN FIELDS · A PRACTICE OF CONNECTION</p><h2>The answer may not live in the same field as the question.</h2><blockquote>The value is not one discipline. It is what becomes possible when someone can move between them.</blockquote></div>
-      <div className="rangeDetail"><p>My work crosses qualitative research, neuroscience, law, technology, strategy, systems, writing, design, and implementation.</p><p>That range is not a list of services. <strong>It needs range.</strong></p><div className="fieldList" aria-label="Fields in the practice">{fields.map((field, index)=><span key={field}><i>{String(index + 1).padStart(2,"0")}</i>{field}</span>)}</div></div>
-      <div className="triad"><article><b>EVIDENCE</b><h3>What is actually happening?</h3></article><article><b>IMAGINATION</b><h3>What else could be true?</h3></article><article><b>EXECUTION</b><h3>What will make it real?</h3></article></div>
-    </section>
+        <section className="rb-sec lime" aria-labelledby="promise">
+          <div className="rb-w">
+            <p className="rb-plaque">01 · <b>Research · Strategy · Building</b></p>
+            <h2 id="promise">I help people see what their business could become <i>and build the path to get there.</i></h2>
+            <p className="rb-lede">Your business, your work, the idea that isn’t fully an idea yet. We talk until the real question shows up. Then we decide what it wants to become.</p>
+            <ul className="tickets" aria-label="Who this is for">{audience.map((a) => <li key={a}>{a}</li>)}</ul>
+          </div>
+        </section>
 
-    <section className="route" aria-labelledby="route-title" data-route data-reveal>
-      <div><p className="eyebrow">HOW WE MOVE</p><h2 id="route-title">I work from ambiguity to architecture—and from architecture to action.</h2><p>Strategy, evidence, human behavior, systems, technology, language, design, and implementation are all available when the question requires them.</p></div>
-      <ol><li><span>01</span><b>SEE THE WHOLE</b><small>ENVISION · RESEARCH</small></li><li><span>02</span><b>FIND THE POSSIBILITY</b><small>RESEARCH · STRATEGIZE</small></li><li><span>03</span><b>MAKE THE ROUTE</b><small>STRATEGIZE · DESIGN</small></li><li><span>04</span><b>BUILD WHAT IS NEXT</b><small>BUILD · IMPLEMENT</small></li></ol>
-    </section>
+        <section className="rb-sec" id="work" aria-labelledby="vantage">
+          <div className="rb-w">
+            <p className="rb-plaque">02 · <b>The threshold</b></p>
+            <h2 id="vantage">You need a better <i>vantage point.</i></h2>
+            <div className="split">
+              <div>
+                <p className="rb-sub">Come with the business that feels smaller than its potential. The idea you can’t put into words. The friction everyone keeps working around. The decision with too many dimensions.</p>
+                <p className="rb-sub">I connect disciplines, evidence, people and possibilities that usually stay apart.</p>
+              </div>
+              <ul className="rb-grid two">
+                <li className="rb-card"><p className="mono">You might arrive with</p><h3>“Something is here. I just don’t know what yet.”</h3></li>
+                <li className="rb-card lime"><p className="mono">You might leave with</p><h3>A direction. A decision. A strategy. A system. A story. A build.</h3></li>
+              </ul>
+            </div>
+            <p className="rb-lede gap">Sometimes the result is a new direction. Sometimes it’s the exact next step. Often it’s both.</p>
+            <div className="rb-actions"><a className="rb-btn" href="#contact">Bring me what you have →</a></div>
+          </div>
+        </section>
 
-    <section className="outputs" data-reveal>
-      <div><p className="eyebrow">POSSIBILITY · PEOPLE WITH SOMETHING TO BUILD</p><h2>I help founders, creators, portfolio professionals, and organizations discover what their work could become—and make the route visible.</h2></div>
-      <div><p className="outputsIntro">The work might leave as:</p><ul>{outputs.map((output,index)=><li key={output}><span>{String(index+1).padStart(2,"0")}</span>{output}</li>)}</ul><a className="sectionCta" href="#contact">SEE WHAT YOUR QUESTION COULD BECOME <span>↘</span></a></div>
-    </section>
+        <section className="rb-sec ink" aria-labelledby="fields">
+          <div className="rb-w">
+            <p className="rb-plaque lime">03 · <b>The work between fields</b></p>
+            <h2 id="fields">The answer may not live in <i>the same field as the question.</i></h2>
+            <p className="rb-sub">My work crosses qualitative research, neuroscience, law, technology, strategy, systems, writing, design and implementation. The answer often turns up where two of them meet.</p>
+            <ol className="fieldList" aria-label="Fields in the practice">{fields.map((f, i) => <li key={f}><span>{String(i + 1).padStart(2, "0")}</span>{f}</li>)}</ol>
+            <ul className="rb-grid three">
+              <li className="rb-card"><p className="mono">Evidence</p><h3>What is actually happening?</h3></li>
+              <li className="rb-card"><p className="mono">Imagination</p><h3>What else could be true?</h3></li>
+              <li className="rb-card"><p className="mono">Execution</p><h3>What will make it real?</h3></li>
+            </ul>
+          </div>
+        </section>
 
-    <section className="proof" aria-labelledby="proof-title" data-reveal>
-      <div className="proofHead"><p className="eyebrow">SELECTED EVIDENCE · THE RANGE IS REAL</p><h2 id="proof-title">The questions become things people can use.</h2><p>My practice is informed by work across research, education, regulatory and program operations, evidence translation, strategy, law, and digital building.</p></div>
-      <div className="proofCards">
-        <article><span>01 · RESEARCH INTO DECISION</span><h3>Evidence made legible.</h3><p>Research synthesis, opportunity analysis, regulatory thinking, and decision briefs that make complexity usable.</p></article>
-        <article><span>02 · INSTITUTIONS INTO MOTION</span><h3>Architecture for the next move.</h3><p>Institutional concepts, policy proposals, operating systems, and implementation routes built around the real constraint.</p></article>
-        <article><span>03 · IDEAS INTO WORKING THINGS</span><h3>Strategy that leaves the page.</h3><p>Knowledge platforms, prototypes, digital experiences, strategic narratives, and tools designed and built—not merely recommended.</p></article>
-      </div>
-      <div className="proofSignals"><p>EXPERIENCE ACROSS</p><span>University of Pennsylvania</span><span>Yale Program for Psychedelic Science</span><span>Harvard Business School</span><span>Boston University Technology Transfer</span></div>
-      <a className="sectionCta" href="https://rn-selected-work.vercel.app" target="_blank" rel="noreferrer">EXPLORE RN SELECTED WORKS <span>↗</span></a>
-    </section>
+        <section className="rb-sec blue" aria-labelledby="route">
+          <div className="rb-w">
+            <p className="rb-plaque">04 · <b>How we move</b></p>
+            <h2 id="route">From ambiguity to architecture, <i>then to action.</i></h2>
+            <p className="rb-lede">Strategy, evidence, human behavior, systems, technology, language, design and implementation are all on the table when the question needs them.</p>
+            <ol className="rb-steps">{route.map(([s, d]) => <li key={s}><span><b>{s}</b> {d}</span></li>)}</ol>
+          </div>
+        </section>
 
-    <section className="about" id="about" data-reveal>
-      <img className="portrait" src="/rn-collins-portrait.png" alt="Portrait of RN Collins" />
-      <div className="aboutCopy"><p className="eyebrow">RN COLLINS · RESEARCHER · STRATEGIST · BUILDER</p><h2>Multidisciplinary researcher, strategist, and builder.</h2><p className="standfirst">Aloha—I’m RN. I work on questions too messy for one field.</p><p>My instinct is to look for the hidden architecture: the human behavior, evidence, incentives, language, systems, and implementation conditions shaping what can happen next. I make the real question visible, enlarge the field of possibility, and help carry the right idea into execution.</p><p>My background spans psychology, developmental science, anatomy and neurobiology, medical education, psychedelic science, technology transfer, emerging technology, and law. I hold degrees from the University of Pennsylvania, CUNY, and Boston University. I am a neuroscientist, a knowledge content creator, and a builder, and I chair FlexJD Interests on the Student Bar Association at Northeastern University School of Law, Class of 2029. What clients hire is not a list of credentials—it is my ability to connect them, see the whole system, and move from inquiry to execution.</p><a className="textLink" href="https://rn-selected-work.vercel.app" target="_blank" rel="noreferrer">EXPLORE RN SELECTED WORKS ↗</a></div>
-    </section>
+        <section className="rb-sec" aria-labelledby="outputs">
+          <div className="rb-w">
+            <p className="rb-plaque">05 · <b>What you leave with</b></p>
+            <h2 id="outputs">What the work <i>might leave as.</i></h2>
+            <p className="rb-lede">I help founders, creators, portfolio professionals and organizations find what their work could become, and I make the route visible.</p>
+            <ol className="rb-grid three outputs">{outputs.map((o, i) => <li key={o} className="rb-card"><p className="mono">{String(i + 1).padStart(2, "0")}</p><h3>{o}</h3></li>)}</ol>
+            <div className="rb-actions"><a className="rb-btn" href="#contact">See what your question could become →</a></div>
+          </div>
+        </section>
 
-    <ReferralBlock />
+        <section className="rb-sec lime" aria-labelledby="proof">
+          <div className="rb-w">
+            <p className="rb-plaque">06 · <b>Selected evidence</b></p>
+            <h2 id="proof">The questions become <i>things people can use.</i></h2>
+            <p className="rb-lede">My practice draws on work across research, education, regulatory and program operations, evidence translation, strategy, law and digital building.</p>
+            <ul className="rb-grid three">{proof.map(([k, h, p]) => <li key={k} className="rb-card"><p className="mono">{k}</p><h3>{h}</h3><p>{p}</p></li>)}</ul>
+            <p className="rb-note"><b>Experience across</b> University of Pennsylvania · Yale Program for Psychedelic Science · Harvard Business School · Boston University Technology Transfer</p>
+            <div className="rb-actions"><a className="rb-btn alt" href={WORK} rel="noopener">See RN Selected Work →</a></div>
+          </div>
+        </section>
 
-    <section className="conversation" data-reveal><p className="eyebrow">CONVERSATIONS THAT BECOME THINGS</p><h2>A practice built around a good conversation.</h2><p>You do not need a polished brief. Bring the question, the friction, the unfinished thought, or the thing everyone keeps working around.</p></section>
+        <section className="rb-sec" id="about" aria-labelledby="about-title">
+          <div className="rb-w about">
+            <img className="portrait" src="/rn-collins-portrait.png" alt="Portrait of RN Collins" width={1122} height={1402} />
+            <div>
+              <p className="rb-plaque">07 · <b>RN Collins · Storytelling strategist</b></p>
+              <h2 id="about-title">Neuroscientist, builder <i>and knowledge content creator.</i></h2>
+              <p className="rb-lede">Aloha, I’m RN. I work on questions too messy for one field.</p>
+              <p className="rb-sub">I look for the hidden architecture: the human behavior, evidence, incentives, language, systems and conditions that shape what can happen next. I make the real question visible, widen what seems possible and help carry the right idea into execution.</p>
+              <p className="rb-sub">My background spans psychology, developmental science, anatomy and neurobiology, medical education, psychedelic science, technology transfer, emerging technology and law. I hold degrees from the University of Pennsylvania, CUNY and Boston University, and I chair FlexJD Interests on the Student Bar Association at Northeastern University School of Law, Class of 2029. Clients hire me to connect all of it, see the whole system and move from inquiry to execution.</p>
+              <div className="rb-actions"><a className="rb-link" href={WORK} rel="noopener">See RN Selected Work →</a></div>
+            </div>
+          </div>
+        </section>
 
-    <section className="contact" id="contact" data-reveal><p className="eyebrow">NO. 03 — BEGIN</p><div className="contactHead"><h2>What’s on<br/>your mind?</h2><p>The first conversation is complimentary. Bring the question—even if you cannot name it yet.</p></div><ContactForm tone="dark" /></section>
-    <footer><b>RN/C</b><span>© 2026 RN Collins</span><a href="#top">BACK TO TOP ↑</a></footer>
-  </main>;
+        <section className="rb-sec ink" aria-labelledby="first-read">
+          <div className="rb-w">
+            <p className="rb-plaque lime">08 · <b>The first step is free</b></p>
+            <h2 id="first-read">Sit down with me. <i>I’ll send you my First Read.</i></h2>
+            <p className="rb-sub">Bring a defined problem, an unfinished idea, a decision, a stuck point or a possibility you can’t name yet. The first conversation is free, and you’re under no obligation to continue.</p>
+            <ol className="rb-steps dark">{firstRead.map(([s, d]) => <li key={s}><span><b>{s}</b> {d}</span></li>)}</ol>
+            <p className="rb-note">The First Read may include a visual map, a concept sketch or a rough prototype when that’s the clearest way to show the opportunity. It points the direction. Building it is paid work, scoped before it starts.</p>
+            <div className="rb-actions"><a className="rb-btn" href="#contact">Start with a first conversation →</a></div>
+          </div>
+        </section>
+
+        <section className="rb-sec blue" aria-labelledby="intro">
+          <div className="rb-w">
+            <p className="rb-plaque">09 · <b>Not the right time?</b></p>
+            <h2 id="intro">Stay in touch, <i>or make the introduction.</i></h2>
+            <blockquote className="rb-card quote">“You should talk to RN Collins. She’s a neuroscientist, builder and knowledge content creator who helps people see what their business, idea or work could become, and then builds the path to get there. You don’t need to know what to hire her for before reaching out.”</blockquote>
+            <div className="rb-actions">
+              <CopyIntro />
+              <a className="rb-link" href={INSTAGRAM} rel="noopener">Instagram →</a>
+              <a className="rb-link" href={LINKEDIN} rel="noopener">LinkedIn →</a>
+              <a className="rb-link" href={LINKS} rel="noopener">All my links →</a>
+            </div>
+          </div>
+        </section>
+
+        <section className="rb-sec ink" id="contact" aria-labelledby="contact-title">
+          <div className="rb-w">
+            <p className="rb-plaque lime">10 · <b>Begin</b></p>
+            <h2 id="contact-title">What’s on <i>your mind?</i></h2>
+            <p className="rb-lede">Bring the question, even if you can’t name it yet. You don’t need a brief or a budget. Tell me what it is, who it’s for and why now.</p>
+            <ul className="rb-rows">
+              <li><a href={INSTAGRAM} rel="noopener"><b>Message me on Instagram</b><span>@rn_collins · the quickest reply</span><i aria-hidden="true">→</i></a></li>
+              <li><a href={LINKEDIN} rel="noopener"><b>Message me on LinkedIn</b><span>introductions and business</span><i aria-hidden="true">→</i></a></li>
+              <li><a href={CONTACT} rel="noopener"><b>Start a conversation</b><span>what to send and what happens next</span><i aria-hidden="true">→</i></a></li>
+              <li><a href={LINKS} rel="noopener"><b>See all my links</b><span>every account in one place</span><i aria-hidden="true">→</i></a></li>
+            </ul>
+            <p className="rb-note">Keep your first note nonconfidential. The first conversation is for understanding the question and finding a useful next move.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer className="foot">
+        <div className="rb-w">
+          <span className="glbar-logo">RN Collins</span>
+          <span>© 2026 RN Collins</span>
+          <a href={WORK} rel="noopener">Selected Work</a>
+          <a href={LINKS} rel="noopener">Links</a>
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </footer>
+    </div>
+  );
 }
