@@ -142,7 +142,7 @@ export default function BringTheQuestion() {
           <div className="rb-w about">
             <img className="portrait" src="/rn-collins-portrait.png" alt="Portrait of RN Collins" width={1122} height={1402} />
             <div>
-              <p className="rb-plaque">07 · <b>RN Collins · Storytelling strategist</b></p>
+              <p className="rb-plaque">07 · <b>RN Collins</b></p>
               <h2 id="about-title">Neuroscientist, builder <i>and knowledge content creator.</i></h2>
               <p className="rb-lede">Aloha, I’m RN. I work on questions too messy for one field.</p>
               <p className="rb-sub">I look for the hidden architecture: the human behavior, evidence, incentives, language, systems and conditions that shape what can happen next. I make the real question visible, widen what seems possible and help carry the right idea into execution.</p>

@@ -41,7 +41,7 @@ const structuredData = {
   "@context": "https://schema.org",
   "@type": ["Person", "ProfessionalService"],
   name: "RN Collins",
-  jobTitle: "Storytelling strategist",
+  jobTitle: "Neuroscientist, builder and knowledge content creator",
   description,
   url: "https://rn-bring-the-question.vercel.app",
   image: "https://rn-bring-the-question.vercel.app/rn-collins-portrait.png",
